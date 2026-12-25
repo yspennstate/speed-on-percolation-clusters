@@ -1,0 +1,706 @@
+\documentclass[11pt]{article}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{tikz}
+\selectcolormodel{rgb}
+\usepackage[margin=1in]{geometry}
+\usepackage{needspace}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\emergencystretch=1.5em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hy}{\mathbb H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\av}[1]{\bigl\langle #1\bigr\rangle_p}
+\newcommand{\cl}{K}
+
+\title{Smoothness of the speed on percolation clusters: mirrored graphs and hyperbolic metrics}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How does the speed of simple random walk on a supercritical percolation cluster depend on the parameter $p$? We treat Bernoulli bond percolation on nonamenable transitive unimodular graphs. We give a criterion for the speed to be infinitely differentiable on $(p_c,1)$, of Gevrey class $2$. It asks that the increments of the distance, measured from two neighbouring starting points, differ little after a long time. We verify it for the graph distance on graphs in which every edge is crossed by a reflection and a wall through the base point has $e^{o(r^{1/3})}$ vertices within distance $r$, among them surface groups with their standard generators, hyperbolic tilings with faces of even degree and free products of lattices. We also verify it for every strongly hyperbolic distance of exponential growth, such as the Green distance on a hyperbolic group. For surface groups with the standard generators this shows that the speed is smooth on $(p_c,1)$. This answers part of a question of Sakamoto, which concerns all Cayley graphs of non-elementary hyperbolic groups and includes the endpoint $p=1$.
+\end{abstract}
+
+\noindent\emph{2020 Mathematics Subject Classification.} 60K35, 60K37, 05C81, 20F67.
+
+\noindent\emph{Keywords.} Percolation, random walk on percolation clusters, speed, nonamenable graphs, hyperbolic groups, Gevrey regularity.
+
+\section{Introduction}\label{sec:intro}
+
+\phantomsection\label{nt:graph}%
+Let $G=(V,E)$ be a connected, locally finite, nonamenable graph with a base vertex $o$, and let $\Gamma\subset\mathrm{Aut}(G)$ be a closed, unimodular group of automorphisms which acts transitively on $V$. We write $D$ for the degree of $G$. A Cayley graph of a finitely generated nonamenable group, acted on by the group itself, is the main example.
+
+\phantomsection\label{nt:perc}%
+In Bernoulli bond percolation with parameter $p$ every edge is open with probability $p$, independently of the others; $\Pb_p$ and $\E_p$ are the law and the expectation, and $\omega$ is the configuration. The open cluster of a vertex $x$ is $\cl(x)$, its number of vertices is $|\cl(x)|$, the number of open edges at $x$ is $\deg_\omega x$, and $\theta(p)=\Pb_p(|\cl(o)|=\infty)$. The critical value $p_c$ is smaller than $1$ \cite{BS}. The simple random walk $X=(X_n)_{n\ge0}$ on the open edges starts at $X_0=x$ and moves to a uniformly chosen open neighbour; its law and expectation for fixed $\omega$ are $P^\omega_x$ and $E^\omega_x$. At a vertex with no open edge the walk stays put.
+
+For $p>p_c$ the walk on the infinite cluster of $o$ moves away linearly in time \cite{BLS,Vir}. How does its speed depend on $p$? For Cayley graphs of non-elementary hyperbolic groups Sakamoto proved that the speed is continuous on the whole supercritical phase $(p_c,1]$ \cite[Theorem~1.1]{Sak}, and asked whether it is differentiable, smooth, or analytic there \cite[Question~1.3]{Sak}. The results below are on the open interval $(p_c,1)$.
+
+\subsection*{Results}
+
+\phantomsection\label{nt:dist}%
+We measure the speed with a pseudometric $d$ on $V$ which is invariant under $\Gamma$; the graph distance is one choice. Put $L=\max_{y\sim o}d(o,y)$, so that $d(x,y)\le L$ for all adjacent $x,y$, and write $B_d(o,r)=\{y:d(o,y)\le r\}$.
+
+\phantomsection\label{nt:inc}%
+For a vertex $x$ let
+\[
+ A_n(x)=d(x,X_{n+1})-d(x,X_n),\qquad \Delta_n=A_n(X_0)-A_n(X_1).
+\]
+Thus $\Delta_n$ is the difference between the increments of the distance at step $n$ as seen from the first two positions of the walk.
+
+\phantomsection\label{nt:avg}%
+Write $\chi=\ind\{|\cl(o)|=\infty\}$. It is convenient to weight by the degree of the root: for a function $F$ of the configuration and the path put
+\[
+ \av{F}=\E_p\bigl[\deg_\omega o\;E^\omega_o F\bigr],\qquad Z(p)=\av{\chi}.
+\]
+The probability measure $Q_p$ with $\E_{Q_p}F=\av{\chi F}/Z(p)$ is the law of the environment and the walk on an infinite cluster, weighted by the degree. It has the same null sets as the unweighted law conditioned on $\{|\cl(o)|=\infty\}$.
+
+Our criterion is the following condition.
+\begin{equation}\tag{H}\label{eq:H}
+\begin{gathered}
+\text{for every compact interval }I\subset(p_c,1)\text{ there are }c,C>0\text{ with}\\
+\av{\chi\,\Delta_n^2}\le C e^{-cn^{1/3}}\qquad(n\ge1,\ p\in I).
+\end{gathered}
+\end{equation}
+
+\begin{theorem}\label{thm:criterion}
+Suppose that \eqref{eq:H} holds. Then for every $p\in(p_c,1)$ there is a number $\ell_d(p)$ such that $d(o,X_n)/n\to\ell_d(p)$ almost surely under $Q_p$. The function $\ell_d$ is infinitely differentiable on $(p_c,1)$, and for every compact interval $I\subset(p_c,1)$ there are constants $C,c>0$ with
+\[
+ |\ell_d^{(k)}(p)|\le C^{k+1}(k!)^2\qquad(k\ge0,\ p\in I)
+\]
+and $|\E_{Q_p}A_n(o)-\ell_d(p)|\le Ce^{-cn^{1/3}}$ for all $n\ge0$ and $p\in I$.
+\end{theorem}
+
+\phantomsection\label{nt:speed}%
+The first bound says that $\ell_d$ belongs to the Gevrey class $G^2$ on $(p_c,1)$. It does not say that $\ell_d$ is real analytic.
+
+The second statement concerns graphs which carry reflections.
+
+\begin{definition}\label{def:mirror}
+\phantomsection\label{nt:mirror}%
+A \emph{mirror} of $G$ is a pair $(\sigma,V^+)$, where $\sigma$ is an automorphism of $G$ with $\sigma^2=\mathrm{id}$ and $V^+\subset V$ is a set with $\sigma(V^+)=V^-=V\setminus V^+$, such that every edge with one end in $V^+$ and the other in $V^-$ has the form $\{x,\sigma x\}$. These edges are \emph{crossed} by the mirror. The graph $G$ is \emph{mirrored} if every edge is crossed by some mirror. The set of edges crossed by a mirror is a \emph{wall}.
+\end{definition}
+
+\Cref{lem:walls} shows that the walls of a mirrored graph partition its edges. \phantomsection\label{nt:nu}For $r\ge0$ let $\nu(r)$ be the largest number, over the walls $W$ with an edge at $o$, of vertices within graph distance $r$ of $o$ which lie on an edge of $W$.
+
+\begin{theorem}\label{thm:mirror}
+Let $G$ be mirrored with $\log\nu(r)=o(r^{1/3})$ as $r\to\infty$, and let $d$ be the graph distance. Then \eqref{eq:H} holds. Consequently the speed $\ell(p)$ in the graph distance is infinitely differentiable, of class $G^2$, on $(p_c,1)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:examples}
+The conclusion of \cref{thm:mirror} holds for the following Cayley graphs and tilings:
+\begin{enumerate}
+\item \phantomsection\label{nt:exg}the surface group of every genus $g\ge2$ with its standard generators;
+\item \phantomsection\label{nt:exab}the graph of the regular tiling $\{a,b\}$ of the hyperbolic plane, with $a$ even, $b\ge3$ and $1/a+1/b<1/2$;
+\item \phantomsection\label{nt:expi}the group generated by the reflections in the sides of a compact hyperbolic polygon with all angles of the form $\pi/m$, with these generators;
+\item \phantomsection\label{nt:exZ}the free product $\mathbb Z^a*\mathbb Z^b$ with $a,b\ge1$ and the standard generators.
+\end{enumerate}
+\end{corollary}
+
+The simplest example is a regular tree of degree $D\ge3$. There every edge is a wall by itself and $\nu(r)=2$ for $r\ge1$. A trajectory has $\Delta_n\neq0$ only if its step $n$ runs along the same edge as its first step.
+
+For surface groups with their standard generators this gives, on $(p_c,1)$, a positive answer to the parts of \cite[Question~1.3]{Sak} on differentiability and smoothness of the speed. The endpoint $p=1$ and other generating sets are not treated here. The graphs in (4) are not hyperbolic as soon as $\max(a,b)\ge2$. \Cref{fig:tiling} shows the graph of the tiling $\{4,5\}$, which is the Cayley graph of the reflection group of the right-angled pentagon.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_tiling.tex}
+\caption{The Cayley graph of the group generated by the reflections in the five sides of a right-angled pentagon, out to word length $5$, in the disc model. Grey lines are walls; one of them is drawn thick.}
+\label{fig:tiling}
+\end{figure}
+
+\phantomsection\label{nt:hyp}%
+The third statement replaces reflections by negative curvature. Following Nica and \v{S}pakula \cite[Definition~4.1]{NS}, the pseudometric $d$ is \emph{strongly hyperbolic} with parameter $\varepsilon>0$ if for all $x,y,z,t$
+\begin{equation}\label{eq:strong}
+ e^{\frac\varepsilon2(d(x,y)+d(z,t))}\le e^{\frac\varepsilon2(d(x,z)+d(y,t))}+e^{\frac\varepsilon2(d(z,y)+d(x,t))} .
+\end{equation}
+\phantomsection\label{nt:growth}We say that it has \emph{at most exponential growth} if $|B_d(o,r)|\le C_0e^{vr}$ for some $C_0,v>0$ and all $r\ge0$.
+
+\begin{theorem}\label{thm:hyp}
+If $d$ is strongly hyperbolic and has at most exponential growth, then \eqref{eq:H} holds. Consequently $\ell_d$ exists and is infinitely differentiable, of class $G^2$, on $(p_c,1)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:hyp}
+Let $G$ be a Cayley graph of a finitely generated nonamenable group $\Gamma$.
+\begin{enumerate}
+\item \phantomsection\label{nt:cat}Let $\Gamma$ act properly by isometries on a $\mathrm{CAT}(-1)$ space $\mathcal X$, let $x_0\in\mathcal X$, and suppose that $|\{g:d_{\mathcal X}(x_0,gx_0)\le r\}|$ grows at most exponentially, as it does for $\mathcal X=\Hy^m$. Then the speed in the pseudometric $d(g,h)=d_{\mathcal X}(gx_0,hx_0)$ is of class $G^2$ on $(p_c,1)$.
+\item Let $\Gamma$ be a non-elementary hyperbolic group and let $d$ be the Green distance of a symmetric, finitely supported random walk on $\Gamma$ whose support generates $\Gamma$. Then the speed in $d$ is of class $G^2$ on $(p_c,1)$.
+\end{enumerate}
+\end{corollary}
+
+\Cref{fig:speed} shows a simulation of the speed on the tiling of \cref{fig:tiling}, next to the $5$-regular tree. On the tree the cluster is a Galton--Watson tree, and there the speed is given by an explicit formula of Lyons, Pemantle and Peres \cite{LPP}. Tree clusters were studied further by Chen and Zhang \cite{CZ}.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_speed.tex}
+\caption{Speed in the graph distance against $p$. Dots are simulation averages with bars of two standard errors (\cref{sec:sim}). The solid grey curve is the formula of \cite{LPP} for the tree; the dashed line joins the values for the tiling.}
+\label{fig:speed}
+\end{figure}
+
+\subsection*{Earlier work}
+
+\phantomsection\label{nt:earlier}Smoothness in $p$ of quantities attached to the infinite cluster goes back to the Euclidean lattice, where tail bounds for finite clusters give infinitely differentiable percolation functions \cite{CCN}. On nonamenable transitive graphs Hermon and Hutchcroft proved that the size of a finite cluster has an exponential tail for every $p>p_c$, and deduced that many such functions are analytic \cite{HH}; for planar and related graphs see also \cite{GP}. These functions depend on finite clusters. The speed is a property of the walk on the infinite cluster, and it is not a function of this type. For Bernoulli percolation on $\mathbb Z^m$ Gu and Zhao proved that the diffusivity of the walk is infinitely differentiable in the supercritical phase \cite{GZ}, by methods of stochastic homogenization.
+
+For random walks on a fixed hyperbolic group the dependence of speed and entropy on the step distribution is well understood: continuity \cite{EK}, Lipschitz regularity \cite{Led}, differentiability \cite{Mat} and analyticity \cite{Gou}. In percolation the environment is random and varies with $p$, and these methods, which use one fixed group action, do not apply directly.
+
+\subsection*{The argument}
+
+\phantomsection\label{nt:arg}The distance $d(o,X_n)$ is the sum of the increments $A_j(o)$, $j<n$. The walk seen from its current position is stationary, so the mean of the increment at time $n+1$ minus the mean at time $n$ is the mean of $\Delta_{n+1}$, up to the effect of finite clusters. Restricted to clusters with more than $n$ vertices, both means are polynomials in $p$. Their difference is determined by an exploration of at most $2D(n+2)$ edges. A derivative of order $k$ of such an expectation costs at most $\sqrt{k!}\,(Cn)^{k/2}$ times its $L^2$ norm (\cref{lem:explore}). Under \eqref{eq:H} and the tail bound of \cite{HH} the norm is at most $Ce^{-cn^{1/3}}$, so the derivatives of the differences are summable for every $k$. This gives \cref{thm:criterion} in \cref{sec:criterion}.
+
+To verify \eqref{eq:H} we show in \cref{sec:spread} that the walk is at any given small set at time $n$ with probability at most of order $e^{-cn^{1/3}}$. In a mirrored graph $\Delta_n$ vanishes unless step $n$ crosses the same wall as step $0$ (\cref{sec:mirror}). For a strongly hyperbolic distance $\Delta_n$ is exponentially small in $d(o,X_n)$ (\cref{sec:hyp}).
+
+\section{The walk seen from the particle and finite explorations}\label{sec:prelim}
+
+Three tools are used in the proof of \cref{thm:criterion}.
+
+\begin{lemma}\label{lem:stationary}
+Let $F(\omega,x_0,x_1,\dots)\ge0$ be measurable and invariant under the diagonal action of $\Gamma$. Then
+\[
+ \av{F(\omega,X_1,X_2,\dots)}=\av{F(\omega,X_0,X_1,\dots)} .
+\]
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:stat}Let $g(\omega,x)=E^\omega_x F(\omega,x,X_1,\dots)$. The first step of the walk is uniform over the open neighbours of $o$, so the left side equals $\E_p\sum_y\ind\{oy\text{ open}\}\,g(\omega,y)$. Apply the mass-transport principle for unimodular groups \cite{BLPS} to $f(\omega,x,y)=\ind\{xy\text{ an open edge}\}\,g(\omega,y)$. It gives $\E_p\sum_yf(\omega,o,y)=\E_p\sum_yf(\omega,y,o)=\E_p[\deg_\omega o\;g(\omega,o)]$, which is the right side.
+\end{proof}
+
+\phantomsection\label{nt:I}%
+From now on $I$ is a compact interval in $(p_c,1)$ and $\delta=\min_{p\in I}p(1-p)>0$. Constants $c,C,\gamma,\Lambda$ depend on $G$, $d$ and $I$ only.
+
+\begin{lemma}\label{lem:tail}
+There are $\Lambda,\gamma>0$ with $\Pb_p(N\le|\cl(o)|<\infty)\le \Lambda e^{-\gamma N}$ for all $p\in I$ and $N\ge1$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:tail}For each fixed $p_0>p_c$, Theorem~1.1 of \cite{HH} bounds the probability that $\cl(o)$ is finite with at least $n$ edges by $e^{-\zeta n+o(n)}$ with $\zeta=\zeta(p_0)>0$. A connected cluster with $N$ vertices has at least $N-1$ edges, so $\Pb_{p_0}(|\cl(o)|=N)\le C_1e^{-3\zeta N/4}$. The event $\{|\cl(o)|=N\}$ is a disjoint union of events $\{\cl(o)=S\}$, and each of these depends on at most $DN$ edges. Comparing the probabilities of single configurations of those edges,
+\[
+ \Pb_p(|\cl(o)|=N)\le r^{DN}\,\Pb_{p_0}(|\cl(o)|=N),\qquad r=\max\Bigl(\frac{p}{p_0},\frac{1-p}{1-p_0}\Bigr).
+\]
+For $p$ close enough to $p_0$ we have $D\log r<\zeta/2$. Cover $I$ by finitely many such neighbourhoods and sum over sizes at least $N$.
+\end{proof}
+
+The third tool bounds derivatives of expectations which look at few edges. A \emph{bounded exploration} with at most $M$ edges is a procedure which uses auxiliary randomness independent of $\omega$, reveals the states of edges one at a time, chooses the next edge from the auxiliary randomness and the states seen so far, and stops after at most $M$ distinct edges.
+
+\needspace{5\baselineskip}
+\begin{lemma}\label{lem:explore}
+Let $Y$ be a bounded function of the auxiliary randomness and the revealed states of a bounded exploration with at most $M\ge1$ edges. Then $F(p)=\E_pY$ is a polynomial, and for all $k\ge0$ and $p\in(0,1)$
+\[
+ |F^{(k)}(p)|\le\sqrt{k!}\,\Bigl(\frac{eM}{p(1-p)}\Bigr)^{k/2}\bigl(\E_pY^2\bigr)^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:xi}%
+The case $k=0$ is the Cauchy--Schwarz inequality, so let $k\ge1$. Let $\eta_1,\eta_2,\dots,\eta_\tau$ be the states of the distinct edges in the order in which they are revealed, with $\tau\le M$, and put $\xi_i=(\eta_i-p)/(p(1-p))$. Then $1+h\xi_i$ equals $(p+h)/p$ for an open edge and $(1-p-h)/(1-p)$ for a closed one. Hence
+\[
+ F(p+h)=\E_p\Bigl[Y\,R_h\Bigr],\qquad R_h=\prod_{i\le\tau}(1+h\xi_i),
+\]
+first for small real $h$ and then, both sides being polynomials, for all complex $h$. Each newly revealed edge is independent of the past, and $\xi_i$ has mean zero and variance $1/(p(1-p))$. Conditioning successively gives $\E_p|R_h|^2\le(1+|h|^2/(p(1-p)))^M$. So
+\[
+ |F(p+h)|\le\bigl(\E_pY^2\bigr)^{1/2}\exp\Bigl(\frac{M|h|^2}{2p(1-p)}\Bigr).
+\]
+Cauchy's formula on the circle $|h|^2=kp(1-p)/M$ gives
+\[
+ |F^{(k)}(p)|\le k!\,k^{-k/2}\Bigl(\frac{eM}{p(1-p)}\Bigr)^{k/2}\bigl(\E_pY^2\bigr)^{1/2},
+\]
+and $k!\le k^k$.
+\end{proof}
+
+\section{The criterion}\label{sec:criterion}
+
+This section proves \cref{thm:criterion}. \phantomsection\label{nt:U}For $n\ge0$ let $\chi_n=\ind\{|\cl(o)|>n\}$ and set
+\[
+ U_n(p)=\av{\chi_nA_n(o)},\qquad Z_n(p)=\av{\chi_n}.
+\]
+Both are polynomials in $p$, since $\chi_n$ and $A_n(o)$ are determined by finitely many edges. As $n\to\infty$, $Z_n$ decreases to $Z$. Because $\chi_0=1$ whenever $\deg_\omega o>0$, we have $U_0(p)=p\sum_{y\sim o}d(o,y)$ and $Z_0(p)=Dp$.
+
+\subsection*{Comparing consecutive times}
+
+Apply \cref{lem:stationary} to $F=\ind\{|\cl(x_0)|>n\}\,(d(x_0,x_{n+1})-d(x_0,x_n))$, after adding the constant $L$ to make it nonnegative. When $X_1$ is an open neighbour of $o$ the two vertices have the same cluster, and therefore
+\[
+ U_n=\av{\chi_n\,A_{n+1}(X_1)} .
+\]
+\Cref{fig:two} shows the two ways of measuring the same step. Since $\chi_n-\chi_{n+1}=\ind\{|\cl(o)|=n+1\}$, we obtain $U_{n+1}-U_n=\E_p E^\omega_o Y_n$ with
+\begin{equation}\label{eq:Y}
+ Y_n=\deg_\omega o\,\Bigl(\chi_{n+1}\,\Delta_{n+1}-\ind\{|\cl(o)|=n+1\}\,A_{n+1}(X_1)\Bigr).
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,font=\small]
+\fill (0,0) circle (2pt) node[below] {$X_0=o$};
+\fill (1.3,0.9) circle (2pt) node[above left] {$X_1$};
+\fill (7.6,0.2) circle (2pt) node[below right] {$X_{n+1}$};
+\fill (8.9,1.1) circle (2pt) node[above right] {$X_{n+2}$};
+\draw[->] (0,0) -- (1.26,0.87);
+\draw (1.3,0.9) .. controls (2.5,2.1) and (3.5,0.2) .. (4.6,1.1) .. controls (5.6,1.9) and (6.4,-0.4) .. (7.6,0.2);
+\draw[->] (7.6,0.2) -- (8.86,1.07);
+\draw[black!55] (0,0) .. controls (2.6,-0.5) and (5.2,-0.3) .. (7.6,0.2);
+\draw[black!55] (0,0) .. controls (3.4,-1.5) and (7.6,-0.9) .. (8.9,1.1);
+\draw[black,densely dashed] (1.3,0.9) .. controls (3.4,0.4) and (5.8,0.3) .. (7.6,0.2);
+\draw[black,densely dashed] (1.3,0.9) .. controls (3.8,2.4) and (7.0,2.0) .. (8.9,1.1);
+\end{tikzpicture}
+\caption{The step from $X_{n+1}$ to $X_{n+2}$, measured from $X_0$ (grey) and from $X_1$ (dashed). By stationarity the mean of the dashed difference equals $U_n$, while the grey one gives $U_{n+1}$.}
+\label{fig:two}
+\end{figure}
+
+\needspace{5\baselineskip}
+\begin{lemma}\label{lem:Y}
+Under \eqref{eq:H} there are $c_1,C_1>0$ with $\E_pE^\omega_oY_n^2\le C_1^2e^{-2c_1(n+1)^{1/3}}$ for all $n\ge0$ and $p\in I$. Moreover $Y_n$ is a function of a bounded exploration with at most $M_n=2D(n+2)$ edges.
+\end{lemma}
+
+\begin{proof}
+The two terms in \eqref{eq:Y} have disjoint supports, $\deg_\omega o\le D$, $|\Delta_{n+1}|\le 2L$ and $|A_{n+1}|\le L$. Split $\chi_{n+1}$ into the infinite cluster and the clusters with more than $n+1$ and finitely many vertices. This gives
+\[
+ \E_pE^\omega_oY_n^2\le D\av{\chi\Delta_{n+1}^2}+4D^2L^2\,\Pb_p(n+1\le|\cl(o)|<\infty).
+\]
+The first term is controlled by \eqref{eq:H} and the second by \cref{lem:tail}.
+
+To compute $Y_n$, first explore the cluster of $o$ until $n+2$ of its vertices are found or the cluster is exhausted. This reveals the edges at no more than $n+2$ vertices. Then run the walk for $n+2$ steps, revealing the edges at the vertices it visits. The auxiliary randomness chooses the steps. The distances in \eqref{eq:Y} are functions of the vertices and do not look at $\omega$.
+\end{proof}
+
+\subsection*{Summing the derivatives}
+
+By \cref{lem:explore,lem:Y}, for $p\in I$ and $k\ge0$,
+\[
+ \bigl|U_{n+1}^{(k)}(p)-U_n^{(k)}(p)\bigr|\le C_1\sqrt{k!}\,\Bigl(\frac{2eD(n+2)}{\delta}\Bigr)^{k/2}e^{-c_1(n+1)^{1/3}} .
+\]
+\phantomsection\label{nt:sum}Put $m=n+1$, so that $n+2\le 2m$. Write
+\[
+ m^{k/2}e^{-c_1m^{1/3}}=\Bigl(m^{k/2}e^{-c_1m^{1/3}/2}\Bigr)e^{-c_1m^{1/3}/2}.
+\]
+With $t=m^{1/3}$ the first factor is $t^{3k/2}e^{-c_1t/2}$, whose largest value over $t\ge0$ is $(3k/(c_1e))^{3k/2}$. Since $k^k\le e^kk!$, this is at most $(3/c_1)^{3k/2}(k!)^{3/2}$. The second factor is summable over $m$. Hence
+\[
+ \sum_{n\ge0}\sup_{p\in I}\bigl|U_{n+1}^{(k)}(p)-U_n^{(k)}(p)\bigr|\le C_2^{k+1}(k!)^2 .
+\]
+It follows that $U_n$ converges on $I$, together with all its derivatives, to a function $U\in C^\infty$. Since $U_0$ is linear, $|U^{(k)}|\le C_3^{k+1}(k!)^2$ on $I$. \Cref{fig:plan} summarizes the steps.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners,align=center,inner sep=5pt,text width=4.1cm}]
+\node[box] (a) at (0,2.2) {stationarity:\\ $U_{n+1}-U_n=\E\,Y_n$};
+\node[box] (b) at (5.2,2.2) {$Y_n$ reads at most $2D(n+2)$ edges};
+\node[box] (c) at (10.4,2.2) {(H) and finite clusters:\\ $\|Y_n\|_2\le Ce^{-cn^{1/3}}$};
+\node[box] (d) at (5.2,0.2) {$|U_{n+1}^{(k)}-U_n^{(k)}|$\\ $\le\sqrt{k!}\,(Cn)^{k/2}e^{-cn^{1/3}}$};
+\node[box] (e) at (10.4,0.2) {sum over $n$:\\ $|U^{(k)}|\le C^{k+1}(k!)^2$};
+\draw[->] (a) -- (d);
+\draw[->] (b) -- (d);
+\draw[->] (c) -- (d);
+\draw[->] (d) -- (e);
+\end{tikzpicture}
+\caption{The estimate for the derivatives of the mean increment.}
+\label{fig:plan}
+\end{figure}
+
+The denominator is easier. We have $Z_n-Z_{n+1}=\E_p[\deg_\omega o\,\ind\{|\cl(o)|=n+1\}]$, the variable here is determined by at most $D(n+2)$ edges, and its mean square is at most $D^2\Lambda e^{-\gamma(n+1)}$. By \cref{lem:explore} and the same splitting of the exponential,
+\[
+ \sum_{n\ge0}\sup_I\bigl|Z_{n+1}^{(k)}-Z_n^{(k)}\bigr|\le C_4^{k+1}k! ,
+\]
+so $Z$ is real analytic. This also follows from \cite[Corollary~1.3]{HH}. Every infinite cluster has $\deg_\omega o\ge1$, so $Z(p)\ge\theta(p)\ge\theta(\min I)>0$ on $I$. Hence $1/Z$ is real analytic with $|(1/Z)^{(k)}|\le C_5^{k+1}k!$ on $I$. By Leibniz' rule, with $C=\max(C_3,C_5)$,
+\[
+ \Bigl|\Bigl(\frac UZ\Bigr)^{(k)}\Bigr|\le\sum_{i=0}^k\binom ki C^{i+1}(i!)^2\,C^{k-i+1}(k-i)!=C^{k+2}k!\sum_{i=0}^ki!\le 2C^{k+2}(k!)^2 .
+\]
+
+\subsection*{Identification of the limit}
+
+Since $\chi_n-\chi$ is the indicator of a finite cluster with more than $n$ vertices,
+\[
+ \bigl|\av{\chi A_n(o)}-U_n\bigr|\le DL\,\Pb_p(n<|\cl(o)|<\infty).
+\]
+Together with \cref{lem:tail} and the bound on $\sum_{m\ge n}|U_{m+1}-U_m|$ from \cref{lem:explore,lem:Y} with $k=0$, this gives $|\E_{Q_p}A_n(o)-U/Z|\le Ce^{-cn^{1/3}}$ on $I$. Averaging over $n$ and using $d(o,X_n)=\sum_{j<n}A_j(o)$,
+\begin{equation}\label{eq:mean}
+ \lim_{n\to\infty}\frac{\E_{Q_p}d(o,X_n)}{n}=\frac{U(p)}{Z(p)} .
+\end{equation}
+
+\phantomsection\label{nt:limit}It remains to prove the almost sure convergence. By \cref{lem:stationary} the pair of environment and path is stationary under $Q_p$, and $d(X_0,X_{n+m})\le d(X_0,X_n)+d(X_n,X_{n+m})$. Kingman's theorem \cite{Kin} shows that $d(o,X_n)/n$ converges almost surely and in $L^1$ to some limit $\lambda$. We show that $\lambda$ is constant. Let $Y^\ast$ be the delayed walk, which at each step picks one of the $D$ neighbours in $G$ uniformly and moves there if the edge is open. Then $Y^\ast_n=X_{N_n}$, where $N_n$ counts the moves up to time $n$ and $X$ is a simple random walk on the same cluster. Bernoulli percolation with $p>p_c$ is ergodic and has indistinguishable infinite clusters \cite[Theorem~3.3]{LS}. So on the event $\{|\cl(o)|=\infty\}$ every event which is invariant under $\Gamma$ and under the time shift of the delayed walk has conditional probability $0$ or $1$ \cite[Theorem~5.1]{LS}. Hence $\limsup_n d(Y^\ast_0,Y^\ast_n)/n$ equals a constant $\kappa$ almost surely. By the ergodic theorem $N_n/n$ converges to the constant $\rho=\E_p[\deg_\omega o/D\mid|\cl(o)|=\infty]>0$. Since $N_n\to\infty$ through all integers, $\limsup_m d(o,X_m)/m=\kappa/\rho$. Therefore $\lambda=\kappa/\rho$ is constant, and \eqref{eq:mean} identifies it as $U/Z$. This proves \cref{thm:criterion}, with $\ell_d=U/Z$.
+
+\section{The walk spreads out}\label{sec:spread}
+
+We now bound the probability that the walk is in a given finite set at time $n$. The obstruction to spectral estimates on a percolation cluster is the presence of large sets with few boundary edges, which the walk must avoid.
+
+\phantomsection\label{nt:H}%
+For a finite set $S$ of vertices let $\partial S$ be the set of edges of $G$ with exactly one end in $S$, and $\partial_\omega S$ the set of open ones. For $0<h\le1$ and $m\ge1$ let $H_m$ be the union of all finite sets $S$ with $|S|\ge m$ whose induced open subgraph is connected and which satisfy $|\partial_\omega S|\le h|S|$. See \cref{fig:bad}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85,line cap=round]
+\fill[black!12,rounded corners=8pt] (5.3,-0.55) rectangle (11.4,0.55);
+\foreach \x in {0,1,2,3}{\foreach \y in {-1,0,1}{\fill (\x,\y) circle (2pt);}}
+\foreach \y in {-1,0,1}{\draw (0,\y) -- (3,\y);}
+\foreach \x in {0,1,2,3}{\draw (\x,-1) -- (\x,1);}
+\draw (3,0) -- (11,0);
+\foreach \x in {4,5,...,11}{\fill (\x,0) circle (2pt);}
+\foreach \x in {6,8,10}{\draw[black!35,densely dotted] (\x,0) -- (\x,0.95); \draw[black!35,densely dotted] (\x,0) -- (\x,-0.95);}
+\node[font=\small] at (8.4,-0.95) {$S$};
+\node[font=\small] at (4.5,1.05) {one open edge};
+\draw[->] (4.7,0.8) -- (5.45,0.08);
+\end{tikzpicture}
+\caption{A long dead end: a set $S$ of many vertices joined to the rest of the cluster by one open edge (dotted edges are closed). Such sets lie in $H_m$.}
+\label{fig:bad}
+\end{figure}
+
+\begin{lemma}\label{lem:bad}
+There are $h\in(0,1]$ and $c,C>0$ with $\Pb_p(o\in H_m)\le Ce^{-cm}$ for all $m\ge1$ and $p\in I$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:bad}Let $S\ni o$ have $N$ vertices and let $b=|\partial S|\le DN$. The event that $S$ is connected by open edges inside $S$ is independent of the states of $\partial S$, and $\{\cl(o)=S\}$ is this event intersected with $\{\partial_\omega S=\emptyset\}$. Hence the probability that $S$ is connected inside and has exactly $j$ open boundary edges equals $\Pb_p(\cl(o)=S)\binom bj(p/(1-p))^j$. Let $R=\max_{p\in I}p/(1-p)$. For $0<t\le1$,
+\[
+ \sum_{j\le hN}\binom{DN}{j}R^j\le t^{-hN}\sum_j\binom{DN}{j}(Rt)^j=t^{-hN}(1+Rt)^{DN}.
+\]
+So the probability that $S$ is connected inside with $|\partial_\omega S|\le hN$ is at most
+\[
+ \Pb_p(\cl(o)=S)\exp\bigl(N(h\log(1/t)+D\log(1+Rt))\bigr).
+\]
+Summing over all such $S$ of size $N$ gives at most $\Pb_p(|\cl(o)|=N)$ times the exponential factor. Choose $t$ and then $h$ so small that the exponent is at most $\gamma N/2$, with $\gamma$ as in \cref{lem:tail}. Then sum over $N\ge m$.
+\end{proof}
+
+\phantomsection\label{nt:P}%
+Suppose that $\cl(o)$ is infinite, let $F_m=\cl(o)\setminus H_m$, and let $P_m(x,y)=1/\deg_\omega x$ if $x,y\in F_m$ are joined by an open edge and $0$ otherwise. This is the walk killed when it leaves $F_m$. It is self-adjoint on $\ell^2(F_m,\deg_\omega)$.
+
+\begin{lemma}\label{lem:killed}
+With $h$ as above, $\|P_m\|\le\exp(-h^2/(2D^2m^2))$.
+\end{lemma}
+
+\begin{proof}
+First, every finite $S\subset F_m$ satisfies $|\partial_\omega S|\ge(h/(mD))\sum_{x\in S}\deg_\omega x$. Different connected components of the open graph induced on $S$ are not joined by open edges, so it suffices to treat a connected $S$. If $|S|\ge m$, then $|\partial_\omega S|>h|S|$, since otherwise $S\subset H_m$. If $|S|<m$, then $|\partial_\omega S|\ge1\ge|S|/m$, because the cluster is infinite. In both cases $|\partial_\omega S|\ge h|S|/m$.
+
+\phantomsection\label{nt:cheeger}Now we run Cheeger's argument; compare \cite[Theorem~6.7]{LP}. Put $\iota=h/(mD)$. Let $f\ge0$ have finite support in $F_m$, and let $N_f=\sum_x\deg_\omega x\,f(x)^2$ and $\mathcal D_f=\sum_e(f(x_e)-f(y_e))^2$, the sum over open edges $e=x_ey_e$, with $f=0$ outside $F_m$. Applying the isoperimetric bound to the level sets $\{f^2>s\}$ and integrating over $s>0$ gives $\sum_e|f(x_e)^2-f(y_e)^2|\ge\iota N_f$. By the Cauchy--Schwarz inequality, and since $\sum_e(f(x_e)+f(y_e))^2=2N_f-\mathcal D_f$,
+\[
+ \iota^2N_f^2\le\mathcal D_f\,(2N_f-\mathcal D_f),\qquad\text{that is,}\qquad(N_f-\mathcal D_f)^2\le(1-\iota^2)N_f^2 .
+\]
+The quadratic form of $P_m$ at $f$ is $N_f-\mathcal D_f\le(1-\iota^2)^{1/2}N_f\le e^{-\iota^2/2}N_f$. The kernel is nonnegative, so its norm is attained on nonnegative functions.
+\end{proof}
+
+\begin{proposition}\label{prop:spread}
+There are $c,C>0$ such that for all $p\in I$, $n\ge1$ and every finite set $T\subset V$ (not depending on $\omega$)
+\[
+ \av{\chi\,\ind\{X_n\in T\}}\le C(1+|T|)\,e^{-cn^{1/3}} .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $m=\lceil n^{1/3}\rceil$. Either the walk visits $H_m$ by time $n$ or it does not. For the first case, \cref{lem:stationary} shows that $\av{\chi\ind\{X_i\in H_m\}}=\av{\chi\ind\{o\in H_m\}}$, which is at most $DCe^{-cm}$ by \cref{lem:bad}. Summing over $i\le n$ costs a factor $n+1$. In the second case $o\in F_m$, and the contribution is
+\[
+ \E_p\Bigl[\chi\,\deg_\omega o\sum_{y\in T}P_m^n(o,y)\Bigr].
+\]
+By \cref{lem:killed}, $P_m^n(o,y)\le(\deg_\omega y/\deg_\omega o)^{1/2}\|P_m\|^n\le\sqrt D\,e^{-h^2n/(2D^2m^2)}$. Here $m\le2n^{1/3}$, so $n/m^2\ge n^{1/3}/4$. Adding the two cases proves the claim.
+\end{proof}
+
+\section{Mirrored graphs}\label{sec:mirror}
+
+A mirrored graph behaves like a Coxeter group: distance is counted by walls. The statements are classical for Coxeter groups \cite[Chapter~3]{Dav} and for partial cubes \cite{Dj,Wi}; we include the short proof in the form we need.
+
+\begin{lemma}\label{lem:walls}
+Let $(\sigma,V^+)$ be a mirror crossing the edge $ab$, with $a\in V^+$.
+\begin{enumerate}
+\item A geodesic with both ends in $V^+$ stays in $V^+$.
+\item $V^+=\{x:d(x,a)<d(x,b)\}$, where $d$ is the graph distance.
+\item The walls of $G$ partition $E$, and $d(x,y)$ is the number of walls separating $x$ and $y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:fold}(1) Suppose that a path from $x\in V^+$ to $y\in V^+$ leaves $V^+$ through the edge $\{u,\sigma u\}$ and next returns through $\{\sigma w,w\}$, with $u,w\in V^+$. The part between $\sigma u$ and $\sigma w$ lies in $V^-$. Its image under $\sigma$ is a path from $u$ to $w$ in $V^+$ of the same length. Using it in place of the excursion gives a path from $x$ to $y$ which is shorter by two (\cref{fig:fold}). So the original path was not a geodesic.
+
+(2) Note that $b=\sigma a$. Let $x\in V^+$ and take a geodesic from $x$ to $b$. By (1) and its analogue for $V^-$ it crosses the mirror exactly once, say through $\{w,\sigma w\}$. Then $d(x,b)=d(x,w)+1+d(\sigma w,\sigma a)=d(x,w)+1+d(w,a)\ge d(x,a)+1$. By symmetry $d(x,a)\ge d(x,b)+1$ for $x\in V^-$.
+
+(3) By (2) the two sides of a mirror are determined by any one edge which it crosses. Hence two walls which share an edge are equal. By (1) a geodesic crosses each wall at most once, so it crosses exactly the walls which separate its ends.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,font=\small]
+\draw[black,thick] (0,-1.6) -- (0,2.3) node[above] {mirror};
+\fill (-3.2,-1.1) circle (2pt) node[below] {$x$};
+\fill (-3.0,1.9) circle (2pt) node[above] {$y$};
+\fill (-0.45,-0.7) circle (2pt) node[below left] {$u$};
+\fill (0.45,-0.7) circle (2pt) node[below right] {$\sigma u$};
+\fill (-0.45,1.2) circle (2pt) node[above left] {$w$};
+\fill (0.45,1.2) circle (2pt) node[above right] {$\sigma w$};
+\draw (-3.2,-1.1) -- (-0.45,-0.7) -- (0.45,-0.7) .. controls (2.6,-0.5) and (1.4,0.4) .. (2.4,0.7) .. controls (3.2,1.0) and (1.8,1.5) .. (0.45,1.2) -- (-0.45,1.2) -- (-3.0,1.9);
+\draw[black,densely dashed] (-0.45,-0.7) .. controls (-2.6,-0.5) and (-1.4,0.4) .. (-2.4,0.7) .. controls (-3.2,1.0) and (-1.8,1.5) .. (-0.45,1.2);
+\node at (-3.6,0.2) {$V^+$};
+\node at (3.6,0.2) {$V^-$};
+\end{tikzpicture}
+\caption{Folding an excursion across a mirror removes the two crossing edges.}
+\label{fig:fold}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:mirror}]
+\phantomsection\label{nt:W}%
+Let $W_n$ be the wall of the edge $X_nX_{n+1}$. Take an edge $uv$ with mirror side $u\in V^+$. By \cref{lem:walls}(2), $d(x,v)-d(x,u)$ equals $1$ for $x\in V^+$ and $-1$ for $x\in V^-$. So $A_n(x)$ is $+1$ or $-1$ according to the side of $W_n$ on which $x$ lies, relative to the side of $X_n$. Consequently $\Delta_n=A_n(o)-A_n(X_1)$ vanishes unless $W_n$ separates $o$ from $X_1$. The only wall which separates the adjacent vertices $o$ and $X_1$ is $W_0$. Therefore
+\begin{equation}\label{eq:identity}
+ \Delta_n^2=4\cdot\ind\{W_n=W_0\},
+\end{equation}
+see \cref{fig:side}. \phantomsection\label{nt:T}If $W_n=W_0=W$, then $X_n$ lies on an edge of $W$ within graph distance $n$ of $o$. There are at most $D$ walls with an edge at $o$, and they do not depend on $\omega$. So \cref{prop:spread} gives
+\[
+ \av{\chi\Delta_n^2}\le4\sum_{W}\av{\chi\ind\{X_n\in T_{W,n}\}}\le 4DC(1+\nu(n))e^{-cn^{1/3}},
+\]
+where $T_{W,n}$ is the set of vertices within distance $n$ of $o$ on edges of $W$. By assumption $\nu(n)\le e^{cn^{1/3}/2}$ for large $n$. This is \eqref{eq:H}.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,font=\small]
+\draw[black,thick] (0,-1.5) -- (0,1.8) node[above] {$W_0$};
+\fill (-0.5,0) circle (2pt) node[left] {$o$};
+\fill (0.5,0) circle (2pt) node[right] {$X_1$};
+\draw[->] (-0.5,0) -- (0.44,0);
+\draw[black!55] (0.5,0) .. controls (2.6,0.3) and (2.3,1.6) .. (0.45,1.2);
+\fill (0.45,1.2) circle (2pt) node[above right] {$X_n$};
+\fill (-0.45,1.2) circle (2pt) node[above left] {$X_{n+1}$};
+\draw[->,thick] (0.45,1.2) -- (-0.39,1.2);
+\node[align=left] at (6.2,0.5) {step $n$ crosses $W_0$:\\ $A_n(o)=-1$, \ $A_n(X_1)=+1$.};
+\end{tikzpicture}
+\caption{The increments seen from $o$ and from $X_1$ differ only when the walk crosses the wall between them.}
+\label{fig:side}
+\end{figure}
+
+\begin{proof}[Proof of \cref{cor:examples}]
+Each graph is nonamenable: for the tilings see \cite{HJL}, the groups in (1) and (3) are non-elementary hyperbolic groups, and $\mathbb Z^a*\mathbb Z^b$ contains a free group of rank two. Each graph is acted on transitively by a discrete group of automorphisms, which is unimodular.
+
+(2) Let $e$ be an edge of the tiling $\{a,b\}$. The perpendicular bisector of $e$ is a mirror line of the tiling. Because $a$ is even, it passes through the centre of a face next to $e$ and leaves the face through the midpoint of the opposite edge, again at a right angle. Continuing, it meets the graph only at midpoints of edges, which it crosses at right angles. Let $\sigma$ be the reflection in this line and $V^+$ the vertices on one side. Every edge between the sides is reversed by $\sigma$, and $e$ is one of them.
+
+A surface group of genus $g$ with standard generators has the Cayley graph $\{4g,4g\}$, which gives (1).
+
+(3) Here the angles of the polygon are of the form $\pi/m$. In a reflection group with its standard generators every edge of the Cayley graph is crossed by a reflection, whose wall separates the graph into two parts exchanged by it \cite[Chapter~3]{Dav}.
+
+(4) Let $e$ be an edge in a copy of $\mathbb Z^a$, say in the first coordinate direction from level $0$ to level $1$. The reflection $x_1\mapsto1-x_1$ of that copy extends to an automorphism of the free product graph, which carries the part hanging at each vertex to the part hanging at its image. The vertices whose nearest point in the copy has $x_1\ge1$ form $V^+$. The same applies to copies of $\mathbb Z^b$.
+
+It remains to bound $\nu$. In (1)--(3) a wall follows a hyperbolic geodesic, the vertices within graph distance $r$ of $o$ lie within hyperbolic distance $Cr$ of the base point, and a segment of length $2Cr$ meets at most $C'(r+1)$ cells. So $\nu(r)=O(r)$. In (4) a wall is a hyperplane in one copy of the lattice, so $\nu(r)=O(r^{\max(a,b)-1})$.
+\end{proof}
+
+\begin{remark}\label{rem:sharp}
+\phantomsection\label{nt:opt}%
+In a mirrored graph the exponent $1/3$ in \eqref{eq:H} cannot be improved. By \cite[Corollary~1.5]{HH}, on the event that $\cl(o)$ is infinite the return probability satisfies $P^\omega_o(X_{2j}=o)\ge e^{-C(\omega)j^{1/3}}$ for all large $j$, with $C(\omega)<\infty$. The walk then takes its first edge again with probability at least $1/D$, and $W_{2j}=W_0$ in that case. Restrict to an event of positive probability on which $C(\omega)\le C_6$ and the bound holds from a fixed time on, and use \eqref{eq:identity}. This gives $\av{\chi\Delta_{2j}^2}\ge c_6e^{-C_6j^{1/3}}$ for large $j$, with $c_6,C_6>0$ depending on $p$. So the norms of the variables $Y_n$, which enter through \cref{lem:explore}, are not exponentially small. A proof of analyticity has to use cancellations or a different decomposition.
+\end{remark}
+
+\section{Strongly hyperbolic distances}\label{sec:hyp}
+
+\begin{proof}[Proof of \cref{thm:hyp}]
+\phantomsection\label{nt:S}Put $S_1=d(o,X_1)+d(X_n,X_{n+1})$, $S_2=d(o,X_n)+d(X_1,X_{n+1})$ and $S_3=d(o,X_{n+1})+d(X_1,X_n)$. Then $\Delta_n=S_3-S_2$. Apply \eqref{eq:strong} with $(x,y,z,t)=(o,X_{n+1},X_1,X_n)$:
+\[
+ e^{\varepsilon S_3/2}\le e^{\varepsilon S_1/2}+e^{\varepsilon S_2/2}.
+\]
+Hence $\varepsilon(S_3-S_2)/2\le\log\bigl(1+e^{\varepsilon(S_1-S_2)/2}\bigr)\le e^{\varepsilon(S_1-S_2)/2}$. Here $S_1\le2L$ and, by the triangle inequality, $S_2\ge2d(o,X_n)-2L$. The same argument with the roles of $S_2$ and $S_3$ exchanged gives
+\[
+ |\Delta_n|\le\frac2\varepsilon e^{2\varepsilon L}e^{-\varepsilon d(o,X_n)} .
+\]
+This is the statement that two geodesics from the neighbouring points $o$ and $X_1$ to the distant step run exponentially close (\cref{fig:four}). We also have $|\Delta_n|\le 2L$. So for every $r\ge0$,
+\[
+ \av{\chi\Delta_n^2}\le4L^2\av{\chi\ind\{X_n\in B_d(o,r)\}}+\frac{4D}{\varepsilon^2}e^{4\varepsilon L}e^{-2\varepsilon r}.
+\]
+By \cref{prop:spread} and the growth assumption the first term is at most $4L^2C(1+C_0e^{vr})e^{-cn^{1/3}}$. Take $r=cn^{1/3}/(2v)$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,font=\small]
+\draw[black!50] (0,0) circle (2.7);
+\fill (-2.2,0.35) circle (2pt) node[left] {$o$};
+\fill (-2.1,-0.35) circle (2pt) node[left] {$X_1$};
+\fill (2.15,0.45) circle (2pt) node[right] {$X_n$};
+\fill (2.2,-0.3) circle (2pt) node[right] {$X_{n+1}$};
+\draw (-2.2,0.35) .. controls (-0.9,0.05) and (0.9,0.05) .. (2.15,0.45);
+\draw (-2.2,0.35) .. controls (-0.9,0.0) and (0.9,0.0) .. (2.2,-0.3);
+\draw[black,densely dashed] (-2.1,-0.35) .. controls (-0.9,-0.05) and (0.9,-0.05) .. (2.15,0.45);
+\draw[black,densely dashed] (-2.1,-0.35) .. controls (-0.9,-0.1) and (0.9,-0.1) .. (2.2,-0.3);
+\end{tikzpicture}
+\caption{In negative curvature the four geodesics share a long middle part, so the increment does not depend much on where it is measured from.}
+\label{fig:four}
+\end{figure}
+
+\begin{proof}[Proof of \cref{cor:hyp}]
+(1) A $\mathrm{CAT}(-1)$ space is strongly hyperbolic with parameter $1$ \cite[Theorem~5.1]{NS}, and \eqref{eq:strong} passes to the orbit. The pseudometric is invariant under left multiplication. \Cref{thm:hyp} applies.
+
+\phantomsection\label{nt:green}(2) The Green distance is $d(x,y)=-\log F(x,y)$, where $F(x,y)$ is the probability that the random walk started at $x$ ever visits $y$. It is an invariant metric \cite{BHM}, and it is strongly hyperbolic \cite[Theorem~6.1]{NS}. A non-elementary hyperbolic group is nonamenable, so the random walk has spectral radius $r_0<1$ \cite{Ke}. If $|g|$ is the word length with respect to the support of the step distribution, then $F(e,g)\le\sum_{n\ge|g|}r_0^n=r_0^{|g|}/(1-r_0)$. Hence $d(e,g)\ge|g|\log(1/r_0)+\log(1-r_0)$, and balls grow at most exponentially.
+\end{proof}
+
+\section{Simulations}\label{sec:sim}
+
+We illustrate the results on the $\{4,5\}$ graph of \cref{fig:tiling}, where $D=5$. Elements of the group are stored as words in normal form, and the state of an edge is a fixed pseudorandom function of its name, so a configuration is sampled exactly and only where the walk looks. As a substitute for the event $\{|\cl(o)|=\infty\}$ we require the cluster of $o$ to have at least a given number of vertices. \Cref{fig:cluster} shows one sample.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_cluster.tex}
+\caption{One configuration at $p=0.55$ inside the ball of radius $6$. Dark grey edges are open and belong to the part of the cluster of $o$ joined to $o$ inside the ball, light grey edges are the other open edges. Thick black marks the part inside the ball of the first $120$ steps of the walk from $o$.}
+\label{fig:cluster}
+\end{figure}
+
+For \cref{fig:speed} we took $200$ clusters with at least $600$ vertices for each $p$, ran one walk of $3000$ steps on each, and averaged $(d(o,X_{3000})-d(o,X_{1000}))/2000$. For the tree the same program gives values within $0.005$ of the formula of \cite{LPP}. The largest gap is at $p=0.35$, close to the critical value $1/4$ of the tree. \Cref{fig:paths} shows single trajectories.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_paths.tex}
+\caption{The graph distance from the start along one trajectory of $4000$ steps, for three values of $p$.}
+\label{fig:paths}
+\end{figure}
+
+\Cref{fig:wallhit} shows the quantity which drives \cref{thm:mirror}: by \eqref{eq:identity} the left side of \eqref{eq:H} is four times the weighted frequency of the event $\{W_j=W_0\}$ that step $j$ crosses the wall of the first step. Here $240{,}000$ clusters with at least $150$ vertices were used for each $p$. \Cref{fig:increment} shows the mean increment $\E_{Q_p}A_j(o)$, which tends to the speed. The approach is slower for smaller $p$, where the cluster has more dead ends.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_wallhit.tex}
+\caption{Weighted frequency of $\{W_j=W_0\}$ for $j\le40$, on a logarithmic scale.}
+\label{fig:wallhit}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{fig_increment.tex}
+\caption{The mean increment $\E_{Q_p}A_j(o)$ for $j\le40$. The dotted lines are the speeds from the long trajectories of \cref{fig:speed}.}
+\label{fig:increment}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item Is the speed real analytic on $(p_c,1)$? This is the last part of \cite[Question~1.3]{Sak}. For regular trees it is, by the formula of \cite{LPP}. Our proof sums derivatives of differences whose norms are only of order $e^{-cn^{1/3}}$ (\cref{rem:sharp}), and such a sum gives Gevrey class $2$ and no more. An analytic proof would have to use cancellations in $\E_pE^\omega_oY_n$.
+\item Is the speed differentiable, or smooth, up to $p=1$? Sakamoto's continuity theorem and his question include this endpoint \cite{Sak}, where the cluster is $G$ itself. The bound of \cref{lem:explore} for a derivative of order $k$ carries the factor $(p(1-p))^{-k/2}$, which gives nothing there.
+\item Is the exponent $2$ in $(k!)^2$ optimal? The proof applies \cref{lem:explore} to each difference separately. A factor $\sqrt{k!}$ comes from that lemma and a factor $(k!)^{3/2}$ from summing $m^{k/2}e^{-cm^{1/3}}$ over $m$, and neither step sees cancellations between different times.
+\item Let $G$ be a Cayley graph of a hyperbolic group which is not mirrored. Is the speed in the word metric differentiable in $p$? The proof of \cref{thm:mirror} uses the identity \eqref{eq:identity}, which needs walls, and the proof of \cref{thm:hyp} uses \eqref{eq:strong}, which word metrics need not satisfy.
+\item Can the assumption $\log\nu(r)=o(r^{1/3})$ be dropped? It fails for right-angled reflection groups of hyperbolic space of dimension at least $3$ and for the product of a regular tree with $\mathbb Z$. There \cref{prop:spread}, applied to a whole wall, gives no decay.
+\item \phantomsection\label{nt:ent}Is the asymptotic entropy $h(p)$ of the walk differentiable? Sakamoto asks this together with the question for the speed \cite[Question~1.3]{Sak}, and the entropy is continuous for hyperbolic groups \cite{Sak}. The entropy is not a limit of means of increments of a fixed function of two vertices, since the transition probabilities depend on the whole cluster; the Green distance of the cluster walk is random and \cref{cor:hyp} does not apply to it.
+\item How does the speed behave as $p$ decreases to $p_c$ or increases to $1$, and is it increasing in $p$ for these graphs? Benjamini, Lyons and Schramm conjectured the corresponding monotonicity for the asymptotic entropy of the delayed walk \cite[Conjecture~4.10]{BLS}. The proof gives nothing at the ends: the rate $\gamma$ of \cref{lem:tail} tends to $0$ as $p$ decreases to $p_c$, the factor $(p(1-p))^{-k/2}$ of \cref{lem:explore} blows up as $p$ increases to $1$, and the bounds on the derivatives give no sign.
+\end{enumerate}
+
+\section*{Code and data availability}
+The proofs use no computation. The programs \texttt{sim.py} and \texttt{figures.py} behind the figures and the simulation output are at \url{https://github.com/yspennstate/speed-on-percolation-clusters}. The research project in which this work was done uses Math Brain (\url{https://github.com/yspennstate/math-brain-public}).
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), in a research project that uses Math Brain~\cite{MathBrainRepo} and the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the project, its goals and its list of problems, from which the question of~\cite{Sak} on the regularity of the speed was taken, and directed the work of the agents. Results known before this work include the continuity of speed and entropy for hyperbolic groups (Sakamoto~\cite{Sak}), the exponential tail of finite clusters and the return probability estimates on nonamenable transitive graphs (Hermon and Hutchcroft~\cite{HH}), the indistinguishability of clusters and the ergodicity of the delayed walk (Lyons and Schramm~\cite{LS}), and the strong hyperbolicity of $\mathrm{CAT}(-1)$ spaces and Green metrics (Nica and \v{S}pakula~\cite{NS}). \Cref{thm:criterion,thm:mirror,thm:hyp}, their corollaries and the arguments of \cref{sec:criterion,sec:spread,sec:mirror,sec:hyp} which prove them are the contribution of this paper.
+
+OpenAI Codex proved that the speed in the graph distance is infinitely differentiable for the surface group of genus two, with the wall argument, the estimate for the sets with small boundary and the differentiation along finite explorations. Claude Sonnet 5.6 (Anthropic) obtained the Gevrey bound, the general criterion and the theorems on mirrored graphs and strongly hyperbolic distances, wrote the programs for the simulations and figures, and drafted the manuscript. All statements of this paper are proved above. The simulations in \cref{sec:sim} illustrate the theorems and enter no proof. No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem[BHM]{BHM} S.~Blach\`ere, P.~Ha\"issinsky and P.~Mathieu, \emph{Asymptotic entropy and Green speed for random walks on countable groups}, Ann. Probab. \textbf{36} (2008), 1134--1152.
+\bibitem[BLPS]{BLPS} I.~Benjamini, R.~Lyons, Y.~Peres and O.~Schramm, \emph{Group-invariant percolation on graphs}, Geom. Funct. Anal. \textbf{9} (1999), 29--66.
+\bibitem[BLS]{BLS} I.~Benjamini, R.~Lyons and O.~Schramm, \emph{Percolation perturbations in potential theory and random walks}, in Random walks and discrete potential theory (Cortona, 1997), Cambridge Univ. Press, 1999, pp.~56--84.
+\bibitem[BS]{BS} I.~Benjamini and O.~Schramm, \emph{Percolation beyond $\mathbb Z^d$, many questions and a few answers}, Electron. Comm. Probab. \textbf{1} (1996), 71--82.
+\bibitem[CCN]{CCN} J.~T.~Chayes, L.~Chayes and C.~M.~Newman, \emph{Bernoulli percolation above threshold: an invasion percolation analysis}, Ann. Probab. \textbf{15} (1987), 1272--1287.
+\bibitem[CZ]{CZ} D.~Chen and F.~Zhang, \emph{On the speed of random walks on a percolation cluster of trees}, arXiv:math/0503610, 2005.
+\bibitem[Dav]{Dav} M.~W.~Davis, \emph{The geometry and topology of Coxeter groups}, Princeton University Press, 2008.
+\bibitem[Dj]{Dj} D.~\v{Z}.~Djokovi\'c, \emph{Distance-preserving subgraphs of hypercubes}, J. Combin. Theory Ser. B \textbf{14} (1973), 263--267.
+\bibitem[EK]{EK} A.~Erschler and V.~Kaimanovich, \emph{Continuity of asymptotic characteristics for random walks on hyperbolic groups}, Funct. Anal. Appl. \textbf{47} (2013), 152--156.
+\bibitem[Gou]{Gou} S.~Gou\"ezel, \emph{Analyticity of the entropy and the escape rate of random walks in hyperbolic groups}, Discrete Anal. (2017), paper no.~7.
+\bibitem[GP]{GP} A.~Georgakopoulos and C.~Panagiotis, \emph{Analyticity results in Bernoulli percolation}, Mem. Amer. Math. Soc. \textbf{288} (2023), no.~1431.
+\bibitem[GZ]{GZ} C.~Gu and W.~Zhao, \emph{The diffusivity of supercritical Bernoulli percolation is infinitely differentiable}, arXiv:2506.07158, 2025.
+\bibitem[HJL]{HJL} O.~H\"aggstr\"om, J.~Jonasson and R.~Lyons, \emph{Explicit isoperimetric constants and phase transitions in the random-cluster model}, Ann. Probab. \textbf{30} (2002), 443--473.
+\bibitem[HH]{HH} J.~Hermon and T.~Hutchcroft, \emph{Supercritical percolation on nonamenable graphs: isoperimetry, analyticity, and exponential decay of the cluster size distribution}, Invent. Math. \textbf{224} (2021), 445--486.
+\bibitem[Ke]{Ke} H.~Kesten, \emph{Full Banach mean values on countable groups}, Math. Scand. \textbf{7} (1959), 146--156.
+\bibitem[Kin]{Kin} J.~F.~C.~Kingman, \emph{The ergodic theory of subadditive stochastic processes}, J. Roy. Statist. Soc. Ser. B \textbf{30} (1968), 499--510.
+\bibitem[Led]{Led} F.~Ledrappier, \emph{Regularity of the entropy for random walks on hyperbolic groups}, Ann. Probab. \textbf{41} (2013), 3582--3605.
+\bibitem[LP]{LP} R.~Lyons and Y.~Peres, \emph{Probability on trees and networks}, Cambridge University Press, 2016.
+\bibitem[LPP]{LPP} R.~Lyons, R.~Pemantle and Y.~Peres, \emph{Ergodic theory on Galton--Watson trees: speed of random walk and dimension of harmonic measure}, Ergodic Theory Dynam. Systems \textbf{15} (1995), 593--619.
+\bibitem[LS]{LS} R.~Lyons and O.~Schramm, \emph{Indistinguishability of percolation clusters}, Ann. Probab. \textbf{27} (1999), 1809--1836.
+\bibitem[Mat]{Mat} P.~Mathieu, \emph{Differentiating the entropy of random walks on hyperbolic groups}, Ann. Probab. \textbf{43} (2015), 166--187.
+\bibitem[NS]{NS} B.~Nica and J.~\v{S}pakula, \emph{Strong hyperbolicity}, Groups Geom. Dyn. \textbf{10} (2016), 951--964.
+\bibitem[Sak]{Sak} K.~Sakamoto, \emph{Continuity for random walks in hyperbolic percolation: drift, entropy, and dimension}, arXiv:2609.08519, 2026.
+\bibitem[Vir]{Vir} B.~Vir\'ag, \emph{Anchored expansion and random walk}, Geom. Funct. Anal. \textbf{10} (2000), 1588--1605.
+\bibitem[Wi]{Wi} P.~M.~Winkler, \emph{Isometric embedding in products of complete graphs}, Discrete Appl. Math. \textbf{7} (1984), 221--225.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+$G=(V,E)$, $o$, $D$ & nonamenable graph, its base vertex and its degree & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:graph]{p.~\pageref*{nt:graph}}}\\
+$\Gamma$, $\mathrm{Aut}(G)$ & closed unimodular transitive group of automorphisms; all automorphisms of $G$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:graph]{p.~\pageref*{nt:graph}}}\\
+$p$, $\Pb_p$, $\E_p$, $\omega$ & percolation parameter, law, expectation and configuration & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:perc]{p.~\pageref*{nt:perc}}}\\
+$\cl(x)$, $|\cl(x)|$ & open cluster of $x$ and its number of vertices & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:perc]{p.~\pageref*{nt:perc}}}\\
+$\deg_\omega x$ & number of open edges at $x$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:perc]{p.~\pageref*{nt:perc}}}\\
+$\theta(p)$, $p_c$ & probability of an infinite cluster at $o$; critical value & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:perc]{p.~\pageref*{nt:perc}}}\\
+$X=(X_n)$, $X_0$, $X_1$, $X_{n+1}$ & simple random walk on the open edges and its positions at given times & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:perc]{p.~\pageref*{nt:perc}}}; Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:inc]{p.~\pageref*{nt:inc}}}\\
+$P^\omega_x$, $E^\omega_x$ & law and expectation of the walk from $x$ in a fixed configuration & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:perc]{p.~\pageref*{nt:perc}}}\\
+$d$, $L$, $B_d(o,r)$, $y$, $r$ & invariant pseudometric, its largest value across an edge, its balls, a vertex and a radius & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:dist]{p.~\pageref*{nt:dist}}}\\
+$A_n(x)$, $\Delta_n$ & increment of the distance from $x$ at step $n$; difference between the increments seen from $X_0$ and $X_1$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:inc]{p.~\pageref*{nt:inc}}}\\
+$\chi$, $\ind$ & indicator that the cluster of $o$ is infinite; indicator of an event & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:avg]{p.~\pageref*{nt:avg}}}\\
+$\av{F}$, $Z(p)$, $Q_p$, $\E_{Q_p}$, $E^\omega_o$ & degree-weighted expectation, its value on $\chi$, the normalized weighted law and its expectation, expectation of the walk from $o$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:avg]{p.~\pageref*{nt:avg}}}\\
+(H), $c$, $C$, $I$, $n$ & decay condition on $\Delta_n$, with its constants, a compact parameter interval and the time & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[eq:H]{p.~\pageref*{eq:H}}}\\
+$\ell_d(p)$, $G^2$ & speed in $d$; Gevrey class $2$ & \mbox{\cref{sec:intro}} & Thm.~\ref*{thm:criterion}, \mbox{\hyperref[thm:criterion]{p.~\pageref*{thm:criterion}}}; Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:speed]{p.~\pageref*{nt:speed}}}\\
+$k$ & order of a derivative in $p$ & \mbox{\cref{sec:intro}} & Thm.~\ref*{thm:criterion}, \mbox{\hyperref[thm:criterion]{p.~\pageref*{thm:criterion}}}\\
+$\sigma$, $V^+$, $V^-$, $\mathrm{id}$ & reflection of a mirror, its two sides and the identity map & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:mirror]{p.~\pageref*{nt:mirror}}}\\
+$\nu(r)$, $W$ & number of vertices of a wall at $o$ within distance $r$; a wall & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:nu]{p.~\pageref*{nt:nu}}}\\
+$g$ & genus of a surface group & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:exg]{p.~\pageref*{nt:exg}}}\\
+$\{a,b\}$ & regular tiling with faces of $a$ sides, $b$ at each vertex & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:exab]{p.~\pageref*{nt:exab}}}\\
+$\pi/m$ & angle of a compact hyperbolic reflection polygon & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:expi]{p.~\pageref*{nt:expi}}}\\
+$\mathbb Z^a$, $\mathbb Z^b$, $a$, $b$ & integer lattices in a free product and their dimensions & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:exZ]{p.~\pageref*{nt:exZ}}}\\
+$\varepsilon$, $x$, $y$, $z$, $t$ & parameter of strong hyperbolicity and four vertices & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:hyp]{p.~\pageref*{nt:hyp}}}\\
+$C_0$, $v$ & constants of the exponential growth bound & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:growth]{p.~\pageref*{nt:growth}}}\\
+$\mathrm{CAT}(-1)$, $\mathcal X$, $x_0$, $d_{\mathcal X}$, $\Hy^m$ & curvature bound, a space satisfying it, a base point, its metric and hyperbolic $m$-space & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:cat]{p.~\pageref*{nt:cat}}}\\
+$\mathbb Z^m$ & integer lattice of dimension $m$ in earlier work & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:earlier]{p.~\pageref*{nt:earlier}}}\\
+$A_j(o)$, $j$, $L^2$ & increment at an earlier time $j$; the norm given by the mean square & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:arg]{p.~\pageref*{nt:arg}}}\\
+$F(\omega,x_0,x_1,\dots)$ & invariant function of the configuration and the path, and its vertex arguments & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:stationary}, \mbox{\hyperref[lem:stationary]{p.~\pageref*{lem:stationary}}}\\
+$g(\omega,x)$, $f(\omega,x,y)$ & conditional mean of $F$ from $x$; transported mass & \mbox{\cref{sec:prelim}} & Sec.~\ref*{sec:prelim}, \mbox{\hyperref[nt:stat]{p.~\pageref*{nt:stat}}}\\
+$I$, $\delta$ & compact parameter interval; minimum of $p(1-p)$ on it & \mbox{\cref{sec:prelim}} & Sec.~\ref*{sec:prelim}, \mbox{\hyperref[nt:I]{p.~\pageref*{nt:I}}}\\
+$c$, $C$, $\gamma$, $\Lambda$ & positive constants depending on $G$, $d$ and $I$; numbered constants $c_i$, $C_i$ are of the same kind & \mbox{\cref{sec:prelim}} & Sec.~\ref*{sec:prelim}, \mbox{\hyperref[nt:I]{p.~\pageref*{nt:I}}}\\
+$N$, $\Lambda$, $\gamma$ & number of vertices of a finite cluster and the constants of its tail bound & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:tail}, \mbox{\hyperref[lem:tail]{p.~\pageref*{lem:tail}}}\\
+$p_0$, $\zeta$, $\Pb_{p_0}$, $C_1$, $r$ & reference parameter, decay rate of the cluster size there, law, constant and ratio of edge probabilities & \mbox{\cref{sec:prelim}} & Sec.~\ref*{sec:prelim}, \mbox{\hyperref[nt:tail]{p.~\pageref*{nt:tail}}}\\
+$Y$, $M$, $F(p)$, $F^{(k)}$ & function of a bounded exploration, its bound on revealed edges, its mean and the $k$th derivative of the mean & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:explore}, \mbox{\hyperref[lem:explore]{p.~\pageref*{lem:explore}}}\\
+$\eta_i$, $\xi_i$, $\tau$, $R_h$, $h$, $i$ & revealed edge states, their normalizations and number, the likelihood ratio, the change of $p$ and an index & \mbox{\cref{sec:prelim}} & Sec.~\ref*{sec:prelim}, \mbox{\hyperref[nt:xi]{p.~\pageref*{nt:xi}}}\\
+$\chi_n$, $U_n$, $Z_n$, $U_0$ & cluster size cutoff, truncated mean increment and normalization, value at time zero & \mbox{\cref{sec:criterion}} & Sec.~\ref*{sec:criterion}, \mbox{\hyperref[nt:U]{p.~\pageref*{nt:U}}}\\
+$Y_n$ & variable whose mean is $U_{n+1}-U_n$ & \mbox{\cref{sec:criterion}} & Eq.~\eqref{eq:Y}, \mbox{\hyperref[eq:Y]{p.~\pageref*{eq:Y}}}\\
+$c_1$, $C_1$, $M_n$ & constants of the bound on $Y_n$ and the number of edges which $Y_n$ reveals & \mbox{\cref{sec:criterion}} & Lem.~\ref*{lem:Y}, \mbox{\hyperref[lem:Y]{p.~\pageref*{lem:Y}}}\\
+$m$, $t$, $U$ & summation variable $n+1$, its cube root and the limit of $U_n$ & \mbox{\cref{sec:criterion}} & Sec.~\ref*{sec:criterion}, \mbox{\hyperref[nt:sum]{p.~\pageref*{nt:sum}}}\\
+$\lambda$, $Y^\ast$, $N_n$, $\kappa$, $\rho$ & limit of $d(o,X_n)/n$, delayed walk, its number of moves, its speed and its fraction of moves & \mbox{\cref{sec:criterion}} & Sec.~\ref*{sec:criterion}, \mbox{\hyperref[nt:limit]{p.~\pageref*{nt:limit}}}\\
+$\partial S$, $\partial_\omega S$, $H_m$, $h$, $S$, $m$ & edge boundary, open edge boundary, union of large sets with small open boundary, boundary ratio, a finite set and a size & \mbox{\cref{sec:spread}} & Sec.~\ref*{sec:spread}, \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}}\\
+$b$, $R$, $t$ & size of an edge boundary, largest odds $p/(1-p)$ on $I$ and an auxiliary number in $(0,1]$ & \mbox{\cref{sec:spread}} & Sec.~\ref*{sec:spread}, \mbox{\hyperref[nt:bad]{p.~\pageref*{nt:bad}}}\\
+$F_m$, $P_m$ & cluster without $H_m$, walk killed outside it & \mbox{\cref{sec:spread}} & Sec.~\ref*{sec:spread}, \mbox{\hyperref[nt:P]{p.~\pageref*{nt:P}}}\\
+$\iota$, $f$, $N_f$, $\mathcal D_f$, $e=x_ey_e$, $s$ & Cheeger constant, test function, its norm and Dirichlet form, an edge with its ends and a level & \mbox{\cref{sec:spread}} & Sec.~\ref*{sec:spread}, \mbox{\hyperref[nt:cheeger]{p.~\pageref*{nt:cheeger}}}\\
+$T$ & finite set of vertices which does not depend on $\omega$ & \mbox{\cref{sec:spread}} & Prop.~\ref*{prop:spread}, \mbox{\hyperref[prop:spread]{p.~\pageref*{prop:spread}}}\\
+$a$, $b$ & ends of an edge crossed by a mirror & \mbox{\cref{sec:mirror}} & Lem.~\ref*{lem:walls}, \mbox{\hyperref[lem:walls]{p.~\pageref*{lem:walls}}}\\
+$u$, $w$ & vertices where a path leaves and returns to one side of a mirror & \mbox{\cref{sec:mirror}} & Sec.~\ref*{sec:mirror}, \mbox{\hyperref[nt:fold]{p.~\pageref*{nt:fold}}}\\
+$W_n$, $W_0$ & wall of the edge walked at step $n$, and at the first step & \mbox{\cref{sec:mirror}} & Sec.~\ref*{sec:mirror}, \mbox{\hyperref[nt:W]{p.~\pageref*{nt:W}}}\\
+$T_{W,n}$ & vertices within distance $n$ of $o$ on edges of $W$ & \mbox{\cref{sec:mirror}} & Sec.~\ref*{sec:mirror}, \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}}\\
+$C(\omega)$, $c_6$, $C_6$ & random and fixed constants in the lower bound showing that the exponent is sharp & \mbox{\cref{sec:mirror}} & Sec.~\ref*{sec:mirror}, \mbox{\hyperref[nt:opt]{p.~\pageref*{nt:opt}}}\\
+$S_1$, $S_2$, $S_3$ & the three pairings of distances in the proof of hyperbolic decay & \mbox{\cref{sec:hyp}} & Sec.~\ref*{sec:hyp}, \mbox{\hyperref[nt:S]{p.~\pageref*{nt:S}}}\\
+$F(x,y)$, $r_0$, $e$, $|g|$ & probability of ever visiting $y$ from $x$, spectral radius, identity element and word length & \mbox{\cref{sec:hyp}} & Sec.~\ref*{sec:hyp}, \mbox{\hyperref[nt:green]{p.~\pageref*{nt:green}}}\\
+$h(p)$ & asymptotic entropy of the walk & \mbox{\cref{sec:open}} & Sec.~\ref*{sec:open}, \mbox{\hyperref[nt:ent]{p.~\pageref*{nt:ent}}}\\
+\end{longtable}
+
+\end{document}
